@@ -2,7 +2,7 @@
 
 Methods: `ping`, `curl`, `nslookup`, Netcat, authenticated SQL queries, pfSense firewall logs.
 
-## Consolidated matrix (report)
+## Original implementation — consolidated 17-test matrix (report)
 
 | Test | Expected | Actual | Status |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Methods: `ping`, `curl`, `nslookup`, Netcat, authenticated SQL queries, pfSense 
 | LAN external DNS via BIND9 | Resolve | External domain resolved | PASS |
 | LAN local MariaDB query | Allow | Record retrieved | PASS |
 | DMZ → LAN MariaDB TCP 3306 | Authorized allow | Authenticated query successful | PASS |
-| DMZ database system-table access | Deny | Access denied | PASS |
+| DMZ database system-table access (original layout, before DB separation) | Deny | Access denied | PASS |
 | DMZ → LAN SSH TCP 22 | Deny | Connection blocked | PASS |
 | DMZ → LAN DNS 53 | Deny | Firewall denial confirmed | PASS |
 | DMZ → pfSense DNS 53 | Allow | Resolution successful | PASS |
@@ -24,9 +24,9 @@ Methods: `ping`, `curl`, `nslookup`, Netcat, authenticated SQL queries, pfSense 
 | WAN interface database port 3306 | Deny | Default-deny logs confirmed | PASS |
 | WAN interface DNS 53/UDP | Deny | No response; denial not independently confirmed | **Inconclusive** |
 
-**16 of 17 passed.** The WAN DNS test is inconclusive, not a pass: the query got no response, but no matching packets were seen in the pfSense WAN capture/logs, so enforcement could not be independently verified. The temporary forwarding rule was removed afterward. Direct routed WAN-to-LAN isolation was also not independently verified. Note the WAN 3306 result verifies WAN port blocking via logs, not a direct routed attempt to the internal database.
+**16 of 17 passed in the original implementation.** Targeted verification of the final four-VM architecture followed (next section) and is not part of this 17-test count. The WAN DNS test is inconclusive, not a pass: the query got no response, but no matching packets were seen in the pfSense WAN capture/logs, so enforcement could not be independently verified. The temporary forwarding rule was removed afterward. Direct routed WAN-to-LAN isolation was also not independently verified. Note the WAN 3306 result verifies WAN port blocking via logs, not a direct routed attempt to the internal database.
 
-## Final four-VM re-verification (post-review update)
+## Targeted verification — final four-VM architecture (post-review update)
 
 From the DMZ web server (`ubuntu-dmz-web`):
 
